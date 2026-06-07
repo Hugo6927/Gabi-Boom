@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabi Boom - Animation & Magie Lyon</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--yellow:#FFD93D;--pink:#FF6B9D;--purple:#A855F7;--dark:#1a1a2e;--card:#ffffff12;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:white;min-height:100vh;overflow-x:hidden;}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle 3s infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+section{position:relative;z-index:1;}
+
+.hero{text-align:center;padding:3rem 1.5rem 2rem;background:radial-gradient(ellipse at top,#a855f720 0%,transparent 70%);}
+.logo-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#FF6B9D,#A855F7);display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;margin:0 auto 1rem;border:4px solid #FFD93D;box-shadow:0 0 30px #a855f760;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:2.8rem;background:linear-gradient(90deg,#FFD93D,#FF6B9D,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;margin-bottom:0.5rem;}
+.hero .tagline{font-size:1rem;color:#ffffffcc;font-weight:600;margin-bottom:1.5rem;}
+.hero .location{display:inline-flex;align-items:center;gap:6px;background:#ffffff15;border-radius:999px;padding:6px 16px;font-size:0.85rem;color:#FFD93D;font-weight:700;}
+
+.section-title{font-family:'Fredoka One',cursive;font-size:1.8rem;text-align:center;margin-bottom:1.5rem;background:linear-gradient(90deg,#FFD93D,#FF6B9D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 1rem 2rem;}
+.service-card{background:#ffffff12;border:1px solid #ffffff20;border-radius:16px;padding:1rem;text-align:center;transition:transform 0.2s;}
+.service-card:hover{transform:translateY(-4px);}
+.service-icon{font-size:2.2rem;margin-bottom:8px;display:block;}
+.service-card h3{font-family:'Fredoka One',cursive;font-size:0.95rem;color:#FFD93D;margin-bottom:4px;}
+.service-card p{font-size:0.75rem;color:#ffffffaa;line-height:1.4;}
+
+.mascottes-section{padding:0 1rem 2rem;}
+.mascottes-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+.mascottes-scroll::-webkit-scrollbar{display:none;}
+.mascotte-card{flex-shrink:0;width:140px;background:#ffffff12;border:1px solid #ffffff20;border-radius:16px;overflow:hidden;text-align:center;}
+.mascotte-img{width:100%;height:120px;object-fit:cover;display:block;}
+.mascotte-img-placeholder{width:100%;height:120px;background:linear-gradient(135deg,#ffffff10,#ffffff05);display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.mascotte-card p{font-size:0.8rem;color:#ffffffcc;font-weight:700;padding:8px 4px;}
+
+.galerie-section{padding:0 1rem 2rem;}
+.galerie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.galerie-item{aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid #ffffff20;}
+.galerie-item img{width:100%;height:100%;object-fit:cover;}
+.galerie-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#ffffff08,#ffffff03);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem;}
+.galerie-placeholder span{font-size:0.65rem;color:#ffffff60;margin-top:4px;}
+
+.avis-section{padding:0 1rem 2rem;}
+.avis-card{background:#ffffff12;border:1px solid #ffffff20;border-radius:16px;padding:1rem;margin-bottom:10px;}
+.avis-stars{color:#FFD93D;font-size:0.9rem;margin-bottom:6px;}
+.avis-text{font-size:0.85rem;color:#ffffffcc;font-style:italic;margin-bottom:8px;line-height:1.5;}
+.avis-author{font-size:0.75rem;color:#ffffff70;font-weight:700;}
+
+.contact-section{padding:2rem 1rem 3rem;background:linear-gradient(135deg,#a855f715,#ff6b9d15);border-top:1px solid #ffffff15;text-align:center;}
+.contact-title{font-family:'Fredoka One',cursive;font-size:1.6rem;color:white;margin-bottom:0.4rem;}
+.contact-sub{font-size:0.9rem;color:#ffffffaa;margin-bottom:2rem;}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:white;font-family:'Fredoka One',cursive;font-size:1.3rem;padding:18px 32px;border-radius:999px;text-decoration:none;max-width:300px;margin:0 auto;box-shadow:0 4px 30px #25D36660;animation:pulse-wa 2.5s ease-in-out infinite;transition:transform 0.2s;}
+.wa-btn:hover{transform:scale(1.04);}
+@keyframes pulse-wa{0%,100%{box-shadow:0 4px 30px #25D36650}50%{box-shadow:0 4px 50px #25D36690}}
+.wa-num{font-size:0.85rem;color:#ffffffcc;margin-top:1rem;font-weight:700;letter-spacing:1px;}
+.wa-hint{font-size:0.75rem;color:#ffffff60;margin-top:4px;}
+.footer{text-align:center;padding:1.5rem;font-size:0.75rem;color:#ffffff40;}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section class="hero">
+  <div class="logo-circle">GB</div>
+  <h1>Gabi Boom</h1>
+  <p class="tagline">✨ Animation & Magie pour vos événements ✨</p>
+  <div class="location">📍 Lyon & déplacements</div>
+</section>
+
+<section style="padding:2rem 0 0;">
+  <p class="section-title">Nos Services</p>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">🦸</span><h3>Mascottes</h3><p>Personnages géants pour émerveiller vos enfants</p></div>
+    <div class="service-card"><span class="service-icon">🎪</span><h3>Animateurs</h3><p>Animation dynamique & jeux pour tous les âges</p></div>
+    <div class="service-card"><span class="service-icon">🎨</span><h3>Maquillage</h3><p>Maquillage artistique enfants & adultes</p></div>
+    <div class="service-card"><span class="service-icon">🌸</span><h3>Tatouages</h3><p>Tatouages éphémères fun & colorés</p></div>
+    <div class="service-card"><span class="service-icon">🎮</span><h3>Jeux enfants</h3><p>Parcours, jeux & animations ludiques</p></div>
+    <div class="service-card"><span class="service-icon">🎂</span><h3>Événements</h3><p>Anniversaires, mariages, baptêmes, entreprises</p></div>
+  </div>
+</section>
+
+<section class="mascottes-section">
+  <p class="section-title">Nos Mascottes</p>
+  <div class="mascottes-scroll">
+    <!-- REMPLACE "📸" PAR TES VRAIES PHOTOS : <img class="mascotte-img" src="photo1.jpg" alt="Mascotte 1"> -->
+    <div class="mascotte-card"><div class="mascotte-img-placeholder">📸</div><p>Mascotte 1</p></div>
+    <div class="mascotte-card"><div class="mascotte-img-placeholder">📸</div><p>Mascotte 2</p></div>
+    <div class="mascotte-card"><div class="mascotte-img-placeholder">📸</div><p>Mascotte 3</p></div>
+    <div class="mascotte-card"><div class="mascotte-img-placeholder">📸</div><p>Mascotte 4</p></div>
+    <div class="mascotte-card"><div class="mascotte-img-placeholder">📸</div><p>Mascotte 5</p></div>
+  </div>
+  <p style="font-size:0.75rem;color:#ffffff50;text-align:center;margin-top:6px;">← Glisse pour voir toutes les mascottes →</p>
+</section>
+
+<section class="galerie-section">
+  <p class="section-title">Nos Événements</p>
+  <div class="galerie-grid">
+    <!-- REMPLACE PAR TES VRAIES PHOTOS : <div class="galerie-item"><img src="event1.jpg" alt="Événement 1"></div> -->
+    <div class="galerie-item"><div class="galerie-placeholder">📸<span>Photo 1</span></div></div>
+    <div class="galerie-item"><div class="galerie-placeholder">📸<span>Photo 2</span></div></div>
+    <div class="galerie-item"><div class="galerie-placeholder">📸<span>Photo 3</span></div></div>
+    <div class="galerie-item"><div class="galerie-placeholder">📸<span>Photo 4</span></div></div>
+    <div class="galerie-item"><div class="galerie-placeholder">📸<span>Photo 5</span></div></div>
+    <div class="galerie-item"><div class="galerie-placeholder">📸<span>Photo 6</span></div></div>
+  </div>
+</section>
+
+<section class="avis-section">
+  <p class="section-title">Ce qu'ils disent</p>
+  <div class="avis-card">
+    <div class="avis-stars">⭐⭐⭐⭐⭐</div>
+    <p class="avis-text">"Les enfants ont adoré ! La mascotte était incroyable, mon fils en parle encore. Super équipe !"</p>
+    <p class="avis-author">— Marie L. · Anniversaire 5 ans</p>
+  </div>
+  <div class="avis-card">
+    <div class="avis-stars">⭐⭐⭐⭐⭐</div>
+    <p class="avis-text">"Animation au top pour notre baptême. Tout le monde a passé un super moment, merci Gabi Boom !"</p>
+    <p class="avis-author">— Thomas B. · Baptême</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <p class="contact-title">📞 Contactez-nous !</p>
+  <p class="contact-sub">Devis gratuit · Réponse rapide</p>
+  <a class="wa-btn" href="https://wa.me/33767572202">
+    💬 Écrire sur WhatsApp
+  </a>
+  <p class="wa-num">07 67 57 22 02</p>
+  <p class="wa-hint">Ou appelez directement ce numéro</p>
+</section>
+
+<div class="footer">© 2025 Gabi Boom · Lyon</div>
+
+<script>
+const sc=document.getElementById('stars');
+for(let i=0;i<50;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*3+1;
+  s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*3+'s;animation-duration:'+(2+Math.random()*2)+'s';
+  sc.appendChild(s);
+}
+</script>
+</body>
+</html>
